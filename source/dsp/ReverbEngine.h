@@ -49,7 +49,6 @@ private:
         bool awake = false;
         int quietTicks = 0;
         ReverbParameters settings;          // as they were when this type was last in use
-        float hold = 0.0f;
     };
 
     void tick() noexcept;

@@ -226,6 +226,23 @@ private:
             expectWithinAbsoluteError (changed.level (1.1, 1.3), kept.level (1.1, 1.3), 3.0f, names[m]);
             expectWithinAbsoluteError (changed.level (1.6, 1.9), kept.level (1.6, 1.9), 4.0f, names[m] + " later");
         }
+
+        beginTest ("A frozen tail stays when the type changes");
+        for (int m = 0; m < kNumModes; ++m)
+            for (int next : { (m + 1) % kNumModes, (int) ReverbMode::spring })
+            {
+                Sound s (9.0);
+                s.addNoise (0.0, 1.0, 0.2f);
+                run (wetOnly ((ReverbMode) m, 1.0f), s, [next] (ReverbParameters& q, double t)
+                {
+                    q.freeze = t >= 0.9 && t < 6.0;
+                    if (t >= 2.0)
+                        q.mode = (ReverbMode) next;
+                });
+                const auto name = names[m] + " to " + names[next];
+                expectWithinAbsoluteError (s.level (5.0, 5.9), s.level (1.5, 1.9), 2.0f, name);
+                expect (s.level (8.0, 9.0) < s.level (5.0, 5.9) - 25.0f, name + " did not let go");
+            }
     }
 
     void testReverse()

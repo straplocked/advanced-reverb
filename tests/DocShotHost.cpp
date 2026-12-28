@@ -141,6 +141,8 @@ int main (int argc, char** argv)
     // Xlib's default handler would exit on the resulting BadAtom.
     juce::JUCEApplicationBase::createInstance = [] () -> juce::JUCEApplicationBase* { return nullptr; };
     juce::ScopedJuceInitialiser_GUI gui;
+    if (const auto scale = juce::SystemStats::getEnvironmentVariable ("DOC_SHOT_SCALE", {}).getFloatValue(); scale > 0.0f)
+        juce::Desktop::getInstance().setGlobalScaleFactor (scale);      // sharp stills
 
     std::unique_ptr<juce::AudioProcessor> proc (createPluginFilter());
     proc->enableAllBuses();

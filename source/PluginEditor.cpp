@@ -145,10 +145,10 @@ void AdvancedReverbEditor::layoutContent()
 
     headerToolbar.setBounds (bounds.removeFromTop (kHeaderHeight));
     modeBar.setBounds (bounds.removeFromTop (kModeBarHeight));
+    presetBrowser.setBounds (bounds.withLeft (bounds.getRight() - 350));
     controls.setBounds (bounds.removeFromBottom (ControlPanel::kHeight));
     if (! compact)
     {
-        presetBrowser.setBounds (bounds.withLeft (bounds.getRight() - 350));
         decayGraph.setBounds (bounds.removeFromRight (bounds.getWidth() * 2 / 5));
         tailDisplay.setBounds (bounds);
     }

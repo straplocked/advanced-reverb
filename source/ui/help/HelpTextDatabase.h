@@ -63,7 +63,7 @@ inline juce::String getHelpText (const juce::String& componentID)
         { "control.mix_lock", "Lock: keeps the mix when you load presets. Good on return tracks." },
         { "control.output_gain", "Output level." },
 
-        { "control.freeze", "Freeze: holds the tail for ever and lets nothing new in. Play over it." },
+        { "control.freeze", "Freeze: holds the tail for ever and lets nothing new in. Stays when you change the type. Play over it." },
         { "control.infinite", "Infinite: holds the tail and keeps adding what you play." },
         { "control.reverse", "Reverse: plays the tail backwards, piece by piece." },
         { "control.reverse_time", "How long the reversed pieces are." },

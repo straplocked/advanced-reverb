@@ -90,7 +90,6 @@ void ReverbEngine::reset()
         slot.inputLevel = 0.0f;
         slot.input.snap (0.0f);
         slot.quietTicks = 0;
-        slot.hold = 0.0f;
     }
     activeMode = -1;
     swell.clear();
@@ -174,18 +173,16 @@ void ReverbEngine::tick() noexcept
         if (first)
             slot.inputLevel = current ? 1.0f : 0.0f;
         ramp (slot.input, slot.inputLevel);
+        // Freeze and Infinite hold everything that sounds, also what an earlier type left behind
         if (current)
         {
             slot.settings = now;
-            slot.hold = holding;
             slot.algorithm->update (now, holding, limit);
         }
         else
         {
-            // What was held when the type changed dies away now
             slot.settings.decay = std::min (slot.settings.decay, kReleasedDecay);
-            slot.hold = std::max (0.0f, slot.hold - fadeStep);
-            slot.algorithm->update (slot.settings, slot.hold, false);
+            slot.algorithm->update (slot.settings, holding, limit);
             if (slot.quietTicks > (int) (kSleepAfterSeconds * (float) rate / (float) kTick))
                 slot.awake = false;
         }
@@ -195,10 +192,9 @@ void ReverbEngine::tick() noexcept
     holderUsed = ! slots[(size_t) activeMode].algorithm->canHold() || holderLevel > 0.001f;
     if (holderUsed)
     {
-        const bool needed = ! slots[(size_t) activeMode].algorithm->canHold();
         TankSettings t;
         t.scale = 1.0f;
-        const float target = needed ? holding : 0.0f;
+        const float target = holding;
         t.decay = holderLevel > 0.001f ? std::max (1.0f, std::min (now.decay, 10.0f)) : 1.0f;
         t.highDecay = 0.8f;
         t.diffusion = 0.8f;
@@ -273,7 +269,7 @@ void ReverbEngine::process (float* left, float* right, int numSamples) noexcept
 
 void ReverbEngine::render (float* left, float* right, float* wetL, float* wetR, int numSamples) noexcept
 {
-    float inL[kTick], inR[kTick], dryL[kTick], dryR[kTick], drives[kTick];
+    float inL[kTick], inR[kTick], dryL[kTick], dryR[kTick], drives[kTick], heldL[kTick], heldR[kTick];
 
     // ---- Before ----
     const float duckUp = 1.0f - std::exp (-1.0f / (float) (0.004 * rate));
@@ -311,7 +307,7 @@ void ReverbEngine::render (float* left, float* right, float* wetL, float* wetR, 
         }
         inL[n] = l;
         inR[n] = r;
-        wetL[n] = wetR[n] = 0.0f;
+        wetL[n] = wetR[n] = heldL[n] = heldR[n] = 0.0f;
     }
 
     // ---- The reverb, and the tails of the types used before ----
@@ -341,6 +337,12 @@ void ReverbEngine::render (float* left, float* right, float* wetL, float* wetR, 
             wetR[n] += level * outR[n];
             peak = std::max ({ peak, std::abs (outL[n]), std::abs (outR[n]) });
         }
+        if (! slot.algorithm->canHold())
+            for (int n = 0; n < numSamples; ++n)
+            {
+                heldL[n] += level * outL[n];
+                heldR[n] += level * outR[n];
+            }
         if (peak >= kSilence)
             slot.quietTicks = 0;
         else if (tickPosition + numSamples == kTick)
@@ -359,7 +361,7 @@ void ReverbEngine::render (float* left, float* right, float* wetL, float* wetR, 
             // Frozen: the gate is shut, and so is the way in here
             const float open = 0.35f * gateRamp.end;
             for (int i = 0; i < Tank::kLines; ++i)
-                input[i] = open * ((i & 1) != 0 ? r : l) * ((i & 4) != 0 ? -1.0f : 1.0f);
+                input[i] = open * ((i & 1) != 0 ? heldR[n] : heldL[n]) * ((i & 4) != 0 ? -1.0f : 1.0f);
             holder.read (loop);
             float a = 0.0f, b = 0.0f;
             for (int i = 0; i < Tank::kLines; i += 2)
