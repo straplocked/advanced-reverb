@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <pfs_core/pfs_core.h>
 #include <juce_graphics/juce_graphics.h>
 
 namespace ColourPalette
@@ -54,4 +55,10 @@ namespace ColourPalette
     inline juce::Colour knobEdge()         { return juce::Colour (0xff1e1e34); }
     inline juce::Colour knobShadow()       { return juce::Colour (0x40020204); }
     inline juce::Colour knobIndicator()    { return juce::Colour (0xff8fb8ff); }
+
+    /** Colours for the shared window with the plugins of all tracks. */
+    inline pfs::ClashColours clashColours()
+    {
+        return { panelTop(), knobBackground(), gridLineStrong(), textBright(), textDim(), accent() };
+    }
 }

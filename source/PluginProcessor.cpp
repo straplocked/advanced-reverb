@@ -31,10 +31,20 @@ AdvancedReverbProcessor::AdvancedReverbProcessor()
     {
         parameterUndo->performAsOneStep (change);
     });
+
+    pfs::SettingsPublisher::Plugin plugin;
+    plugin.controls = { ParamIDs::kMix, ParamIDs::kDecay, ParamIDs::kMode, ParamIDs::kPreDelay, ParamIDs::kSize,
+                        ParamIDs::kTone, ParamIDs::kLowCut, ParamIDs::kHighCut, ParamIDs::kWidth, ParamIDs::kDuck,
+                        ParamIDs::kFreeze, ParamIDs::kOutputGain };
+    plugin.shortNames = { "", "", "", "", "", "", "", "", "", "", "", "Output" };
+    plugin.bypass = ParamIDs::kBypass;
+    plugin.hostTrack = &hostTrack;
+    settingsPublisher = std::make_unique<pfs::SettingsPublisher> (trackLink, apvts, undoManager, presetManager, plugin);
 }
 
 AdvancedReverbProcessor::~AdvancedReverbProcessor()
 {
+    settingsPublisher.reset();
     presetManager.setUndoableChangeHandler (nullptr);
     parameterUndo.reset();
 }
