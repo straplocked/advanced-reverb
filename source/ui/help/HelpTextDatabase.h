@@ -25,6 +25,13 @@ inline juce::String getHelpText (const juce::String& componentID)
         { "header.midiLearn", "MIDI learn: ties a hardware control to a parameter, for example Freeze to a foot switch. Quicker: right-click any knob." },
         { "header.bypass", "Bypass: only the untouched signal." },
         { "header.view", "View: mini view, window sizes, and bigger text and controls." },
+        { "header.all", "All plugins: the Advanced plugins of every track in one window. Change, bypass and copy any of them from here." },
+        { "all.track", "Track: click to keep it at the top." },
+        { "all.card", "Plugin: drag or click a value to change it, double-click for its default. Click the name to select it, with Shift or Cmd for several: the same control then moves on all of them. Double-click the name for a large view. The arrow has presets, copy, paste and undo." },
+        { "all.filter", "Filter: only shows the tracks with this in their name." },
+        { "all.kind", "Type: only shows one kind of plugin." },
+        { "all.size", "Size: larger cards with more controls, or more of them at once. Pinching does the same." },
+        { "all.close", "Close: back to this plugin. Esc does the same." },
 
         { "mode.room", "Room: a real, small space with early reflections. For drums, guitars, and anything that sounds too dry." },
         { "mode.chamber", "Chamber: a dense, hard-walled echo chamber. Classic on vocals." },

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **All** button: the Advanced plugins of every track in one window. Change, bypass, copy and load presets on any of them from here, and select several to move a control on all of them. See [All plugins in one window](https://github.com/straplocked/pfs-core/blob/main/docs/all-plugins.md)
 - First version: Room, Chamber, Hall, Plate, Spring, Shimmer, Bloom, Cloud, Choir, Tape, Nonlinear and Swell
 - Freeze, Infinite and Reverse
 - Tails that ring out when the type or preset changes

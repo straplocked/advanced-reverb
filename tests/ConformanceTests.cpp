@@ -9,6 +9,7 @@
 #include <pfs_test/pfs_test.h>
 #include <pfs_test/Presets.h>
 #include <pfs_test/TrackLink.h>
+#include <pfs_test/AllPlugins.h>
 #include "PluginProcessor.h"
 
 namespace
@@ -60,3 +61,4 @@ namespace
 static pfs::test::ConformanceTests conformanceTests (makeConfig());
 static pfs::test::TrackLinkTests<AdvancedReverbProcessor> trackLinkTests ("AdvancedReverb");
 static pfs::test::PresetTests<AdvancedReverbProcessor> presetTests ("AdvancedReverb", ParamIDs::kDecay);
+static pfs::test::AllPluginsTests<AdvancedReverbProcessor> allPluginsTests ("AdvancedReverb");

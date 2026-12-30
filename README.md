@@ -41,6 +41,7 @@ Twelve reverbs in one plugin, from a small room to a choir that sings your tail,
 - **63 presets** for vocals, talk and comedy, drums, guitars, synths, ambient, jams and effects. Save, share and import your own
 - **Mix lock** for return tracks, **undo, A/B, MIDI learn, Mini view, resizable window, help on hover**
 - **Track link:** shares its spectrum, so Advanced EQ and Advanced MB can show where tracks mask each other
+- **[All plugins in one window](https://github.com/straplocked/pfs-core/blob/main/docs/all-plugins.md):** see and change the Advanced plugins of every track from here
 
 | Freeze | Decay |
 |---|---|
